@@ -366,7 +366,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 1.347, z: 0.256}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 7, y: 7, z: 7}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5315613257543750635}
@@ -520,9 +520,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DetectionSourcePoint: {fileID: 7445578651478117997}
-  DetectionRange: 20
-  AttackRange: 10
-  KnownTargetTimeout: 12
+  DetectionRange: 60
+  AttackRange: 60
+  KnownTargetTimeout: 60
   Animator: {fileID: 0}
 --- !u!1 &5905730231890274111
 GameObject:
@@ -677,7 +677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 0}
-  AttackStopDistanceRatio: 0.08
+  AttackStopDistanceRatio: 0
   RandomHitSparks: []
   OnDetectVfx: []
   OnDetectSfx: {fileID: 8300000, guid: 25722734eeccba042a18e26e376ca542, type: 3}
@@ -1002,7 +1002,7 @@ MonoBehaviour:
   ShootType: 1
   ProjectilePrefab: {fileID: 8924682559891268397, guid: ec753d54f333bb944b8b04884ad63828,
     type: 3}
-  DelayBetweenShots: 0.8
+  DelayBetweenShots: 0.3
   BulletSpreadAngle: 0
   BulletsPerShot: 1
   RecoilForce: 1
@@ -1015,9 +1015,9 @@ MonoBehaviour:
   EjectionPort: {fileID: 0}
   ShellCasingEjectionForce: 2
   ShellPoolSize: 1
-  AmmoReloadRate: 0.5
-  AmmoReloadDelay: 0.5
-  MaxAmmo: 100
+  AmmoReloadRate: 0.2
+  AmmoReloadDelay: 0.2
+  MaxAmmo: 10000
   AutomaticReleaseOnCharged: 0
   MaxChargeDuration: 2
   AmmoUsedOnStartCharge: 1
