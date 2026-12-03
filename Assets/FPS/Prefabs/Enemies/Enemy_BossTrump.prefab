@@ -520,8 +520,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DetectionSourcePoint: {fileID: 7445578651478117997}
-  DetectionRange: 60
-  AttackRange: 60
+  DetectionRange: 90
+  AttackRange: 70
   KnownTargetTimeout: 60
   Animator: {fileID: 0}
 --- !u!1 &5905730231890274111
@@ -697,7 +697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e27364eefd6dd0341ba72a3bfc0d9727, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MaxHealth: 1000
+  MaxHealth: 1200
   CriticalHealthRatio: 0.8
 --- !u!114 &1227956136318505403
 MonoBehaviour:
@@ -1004,7 +1004,7 @@ MonoBehaviour:
     type: 3}
   DelayBetweenShots: 0.3
   BulletSpreadAngle: 0
-  BulletsPerShot: 1
+  BulletsPerShot: 3
   RecoilForce: 1
   AimZoomRatio: 1
   AimOffset: {x: 0, y: 0, z: 0}
