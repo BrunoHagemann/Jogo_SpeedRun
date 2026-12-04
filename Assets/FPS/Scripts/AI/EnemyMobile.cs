@@ -67,7 +67,8 @@ namespace Unity.FPS.AI
             float moveSpeed = m_EnemyController.NavMeshAgent.velocity.magnitude;
 
             // Update animator speed parameter
-            Animator.SetFloat(k_AnimMoveSpeedParameter, moveSpeed);
+            if (Animator != null)
+                Animator.SetFloat(k_AnimMoveSpeedParameter, moveSpeed);
 
             // changing the pitch of the movement sound depending on the movement speed
             m_AudioSource.pitch = Mathf.Lerp(PitchDistortionMovementSpeed.Min, PitchDistortionMovementSpeed.Max,
@@ -133,7 +134,8 @@ namespace Unity.FPS.AI
 
         void OnAttack()
         {
-            Animator.SetTrigger(k_AnimAttackParameter);
+            if (Animator != null)
+                Animator.SetTrigger(k_AnimAttackParameter);
         }
 
         void OnDetectedTarget()
@@ -143,9 +145,10 @@ namespace Unity.FPS.AI
                 AiState = AIState.Follow;
             }
 
-            for (int i = 0; i < OnDetectVfx.Length; i++)
+            for (int i = 0; OnDetectVfx != null && i < OnDetectVfx.Length; i++)
             {
-                OnDetectVfx[i].Play();
+                if (OnDetectVfx[i] != null)
+                    OnDetectVfx[i].Play();
             }
 
             if (OnDetectSfx)
@@ -153,7 +156,8 @@ namespace Unity.FPS.AI
                 AudioUtility.CreateSFX(OnDetectSfx, transform.position, AudioUtility.AudioGroups.EnemyDetection, 1f);
             }
 
-            Animator.SetBool(k_AnimAlertedParameter, true);
+            if (Animator != null)
+                Animator.SetBool(k_AnimAlertedParameter, true);
         }
 
         void OnLostTarget()
@@ -163,23 +167,34 @@ namespace Unity.FPS.AI
                 AiState = AIState.Patrol;
             }
 
-            for (int i = 0; i < OnDetectVfx.Length; i++)
+            for (int i = 0; OnDetectVfx != null && i < OnDetectVfx.Length; i++)
             {
-                OnDetectVfx[i].Stop();
+                if (OnDetectVfx[i] != null)
+                    OnDetectVfx[i].Stop();
             }
 
-            Animator.SetBool(k_AnimAlertedParameter, false);
+            if (Animator != null)
+                Animator.SetBool(k_AnimAlertedParameter, false);
         }
 
         void OnDamaged()
         {
-            if (RandomHitSparks.Length > 0)
+            if (RandomHitSparks != null && RandomHitSparks.Length > 0)
             {
-                int n = Random.Range(0, RandomHitSparks.Length - 1);
-                RandomHitSparks[n].Play();
+                int start = Random.Range(0, RandomHitSparks.Length);
+                for (int i = 0; i < RandomHitSparks.Length; i++)
+                {
+                    ParticleSystem spark = RandomHitSparks[(start + i) % RandomHitSparks.Length];
+                    if (spark != null)
+                    {
+                        spark.Play();
+                        break;
+                    }
+                }
             }
 
-            Animator.SetTrigger(k_AnimOnDamagedParameter);
+            if (Animator != null)
+                Animator.SetTrigger(k_AnimOnDamagedParameter);
         }
     }
 }
